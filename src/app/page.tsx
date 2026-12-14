@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Github, Linkedin, Mail, ExternalLink, Code2, Database, Server, Layers, ChevronDown, Terminal, Briefcase, GraduationCap, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, Code2, Database, Server, Layers, ChevronDown, Terminal, Brain, Briefcase, GraduationCap, MapPin } from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
@@ -43,6 +43,38 @@ const projects = [
     github: "https://github.com/ksahirani",
     demo: "https://the-coloring-bliss-front-end.vercel.app/",
   },
+  {
+    title: "Developers Survey ",
+    description: "An exploratory data analysis project that cleans, analyzes, and visualizes sales data to surface trends, top performers, and actionable business insights.",
+    tech: ["Python", "pandas", "NumPy", "Matplotlib", "Jupyter"],
+    features: ["Data Cleaning", "Exploratory Analysis", "Trend Visualization", "Insight Reporting"],
+    gradient: "from-[#f59e0b] to-[#ef4444]",
+    icon: "📊",
+    github: "https://github.com/ksahirani/uplift_b3_milestone_2_group1/tree/main",
+    demo: "https://github.com/ksahirani/uplift_b3_milestone_2_group1/blob/main/03_visualization_seaborn.ipynb",
+  },
+  {
+    title: "Credit Cards, Bank Marketing and Adult Census Prediction Model",
+    description: "A machine learning project that trains and evaluates regression models to predict credit cards uses, Bank Marketing and Adult Census Income from real-world datasets, covering feature engineering and model comparison.",
+    tech: ["Python", "scikit-learn", "pandas", "Matplotlib"],
+    features: ["Feature Engineering", "Model Training", "Model Evaluation", "Prediction API"],
+    gradient: "from-[#ec4899] to-[#8b5cf6]",
+    icon: "🤖",
+    github: "",
+    demo: "",
+    comingSoon: true,
+  },
+  {
+    title: "Travel insurance Policy Explainer",
+    description: "An AI-powered assistant that answers questions over your own documents using LLM APIs and retrieval-augmented generation (RAG), served through a Python backend.",
+    tech: ["Python", "FastAPI", "LLM API", "RAG", "Vector Search"],
+    features: ["Document Ingestion", "Semantic Search", "Grounded Answers", "REST API"],
+    gradient: "from-[#06b6d4] to-[#3b82f6]",
+    icon: "🧠",
+    github: "",
+    demo: "",
+    comingSoon: true,
+  },
 ];
 
 const skills = {
@@ -60,6 +92,11 @@ const skills = {
     title: "Database",
     icon: Database,
     items: ["PostgreSQL", "MySQL", "MongoDB"],
+  },
+  dataAi: {
+    title: "Data & AI (Learning)",
+    icon: Brain,
+    items: ["Python", "pandas", "NumPy", "Matplotlib", "scikit-learn", "FastAPI", "LLM APIs / RAG, Vector Search"],
   },
   tools: {
     title: "Tools & DevOps",
@@ -365,6 +402,15 @@ export default function Home() {
                 <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} rounded-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500`} />
                 
                 <div className="glass rounded-3xl p-8 h-full relative overflow-hidden transition-all duration-500 group-hover:border-accent/20">
+                  {/* Coming Soon Badge */}
+                  {"comingSoon" in project && project.comingSoon && (
+                    <div className="absolute top-4 right-4">
+                      <span className="px-3 py-1 text-xs font-semibold bg-accent/20 text-accent rounded-full border border-accent/30">
+                        Coming Soon
+                      </span>
+                    </div>
+                  )}
+
                   {/* In Progress Badge */}
                   {"inProgress" in project && project.inProgress && (
                     <div className="absolute top-4 right-4">
@@ -419,6 +465,9 @@ export default function Home() {
                   
                   {/* Actions */}
                   <div className="flex items-center gap-4 pt-4 border-t border-steel">
+                    {"comingSoon" in project && project.comingSoon && (
+                      <span className="text-sm text-ash italic">Upcoming — Python for Data &amp; AI</span>
+                    )}
                     {project.github && (
                       <motion.a
                         href={project.github}
@@ -478,7 +527,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
             {Object.entries(skills).map(([key, category], index) => {
               const Icon = category.icon;
               return (
