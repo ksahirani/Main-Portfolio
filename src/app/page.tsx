@@ -123,7 +123,7 @@ export default function Home() {
             className="font-display font-bold text-2xl text-accent"
             whileHover={{ scale: 1.05 }}
           >
-            Kenon Sahirani <span className="text-pearl">Portfolio</span>
+            Portfolio <span className="text-pearl">Projects</span>
           </motion.a>
           
           <div className="hidden md:flex items-center gap-8">
@@ -218,6 +218,9 @@ export default function Home() {
             <span className="text-accent"> React, Next</span>, 
             <span className="text-highlight"> Springboot, Express</span>, and 
             <span className="text-success"> PostgreSQL, MongoDB</span>
+            . Expanding into data and AI with
+            <span className="text-accent"> Python, pandas, scikit-learn</span>
+            , and LLM-powered apps.
           </motion.p>
 
           <motion.div
@@ -255,7 +258,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.5 }}
             className="flex items-center justify-center gap-6 text-ash"
           >
-            {["React", "Java", "PostgreSQL", "Springboot", "Javascript", "Express JS", "MongoDB"].map((tech, i) => (
+            {["React", "Java", "PostgreSQL", "Springboot", "Javascript", "Express JS", "MongoDB",].map((tech, i) => (
               <motion.span
                 key={tech}
                 initial={{ y: 20, opacity: 0 }}
@@ -306,7 +309,7 @@ export default function Home() {
                 that bridge beautiful frontend interfaces with robust backend systems.
               </p>
               <p className="text-ash text-lg leading-relaxed mb-8">
-                My expertise spans the entire development stack—from crafting responsive 
+                My expertise spans the entire development stack from crafting responsive 
                 React applications with contemporary design aesthetics to architecting 
                 secure, scalable backend services with Java Spring Boot and PostgreSQL.
               </p>
@@ -314,7 +317,7 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-6">
                 <div className="flex items-center gap-3 text-ash">
                   <Briefcase className="w-5 h-5 text-accent" />
-                  <span>Full-Stack Developer</span>
+                  <span>Full-Stack Developer, AI and ML Developer</span>
                 </div>
                 <div className="flex items-center gap-3 text-ash">
                   <GraduationCap className="w-5 h-5 text-accent" />
@@ -349,16 +352,21 @@ export default function Home() {
                 <code>
 {`const developer = {
   name: "Kenon",
-  role: "Full-Stack Developer",
+  role: "Full Stack Developer", "Tech Enthusiast", "Data Analyst",
+   "AI/ML Engineer"
+
   skills: {
     frontend: ["React", "Next.js"],
     backend: ["SpringBoot", "Node.js", "Express.js"],
     database: ["PostgreSQL", "MongoDB", "MySQL"],
+    data and ai: ["Python", "Numpy", "Pandas", "Matplotlib", 
+    "Scikit-learn", "RAG", "Vector Search", "LLM API", "FastAPI"],
   },
-  passion: "Building impactful applications",
-  currentFocus: "Banking & FinTech",
+  passion: "Building impactful applications and AI Applications",
+  currentFocus: "Software Development and AI",
   available: true,
-};`}
+};`
+}
                 </code>
               </pre>
             </motion.div>
